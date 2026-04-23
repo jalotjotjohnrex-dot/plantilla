@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Job-Order - Boac</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* ================= GLOBAL ================= */
+        body { 
+            background-color: #e0f4eb; 
+            font-family: 'Times New Roman', Times, serif; 
+            padding-top: 50px;
+        }
+
+        /* ================= CARD ================= */
+        .card {
+            border-radius: 15px;
+            margin-top: 30px;
+            box-shadow: 0 6px 20px rgba(0,128,0,0.1);
+            transition: transform 0.3s ease;
+            animation: fadeSlideUp 0.6s ease forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeSlideUp {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ================= CARD HEADER ================= */
+        .card-header {
+            background: linear-gradient(90deg, #006400, #008000);
+            color: white !important;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        /* ================= FORM LABELS ================= */
+        .form-label {
+            font-weight: bold;
+            color: #145a32;
+            text-transform: uppercase;
+        }
+
+        /* ================= INPUTS & SELECT ================= */
+        input, select {
+            border-radius: 6px;
+            border: 1px solid #198754;
+            transition: 0.3s all ease;
+            text-transform: uppercase;
+        }
+
+        input:focus, select:focus {
+            border-color: #145a32;
+            box-shadow: 0 0 8px rgba(20, 90, 50, 0.3);
+            outline: none;
+        }
+
+        /* ================= BUTTONS ================= */
+        .btn-save {
+            background-color: #008000;
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.2s all ease;
+        }
+
+        .btn-save:hover {
+            background-color: #006400;
+            transform: scale(1.05);
+            color: white;
+        }
+
+        .btn-secondary {
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.2s all ease;
+        }
+
+        .btn-secondary:hover {
+            background-color: #145a32;
+            color: white;
+            transform: scale(1.03);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 col-md-12">
+                <div class="card shadow">
+                    <div class="card-header">
+                        <h4 class="mb-0">Edit Job-Order: {{ job.name }}</h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <form action="{{ url_for('edit_job_order', id=job.id) }}" method="POST">
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label">Name</label>
+                                    <input type="text" name="name" class="form-control" value="{{ job.name }}" required>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-4">
+                                    <label class="form-label">Gender</label>
+                                    <select name="gender" class="form-select" required>
+                                        <option value="male" {% if job.gender == 'male' %}selected{% endif %}>MALE</option>
+                                        <option value="female" {% if job.gender == 'female' %}selected{% endif %}>FEMALE</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Age</label>
+                                    <input type="number" name="age" class="form-control" value="{{ job.age }}" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Salary Grade</label>
+                                    <input type="text" name="salary_grade" class="form-control" value="{{ job.salary_grade or '' }}">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Contract Start Date</label>
+                                    <input type="date" name="contract_start_date" class="form-control" value="{{ job.contract_start_date or '' }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Contract End Date</label>
+                                    <input type="date" name="contract_end_date" class="form-control" value="{{ job.contract_end_date or '' }}">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label">Office Assigned</label>
+                                    <input type="text" name="office_assigned" class="form-control" value="{{ job.office_assigned or '' }}">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label">Status</label>
+                                    <select name="is_active" class="form-select" required>
+                                        <option value="1" {% if job.is_active == 1 %}selected{% endif %}>ACTIVE</option>
+                                        <option value="0" {% if job.is_active == 0 %}selected{% endif %}>INACTIVE (CONTRACT DONE)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row gap-2">
+                                <div class="col-md-6">
+                                    <button type="submit" class="btn btn-save w-100"><i class="bi bi-check-circle me-2"></i> UPDATE</button>
+                                </div>
+                                <div class="col-md-6">
+                                    <a href="/job-orders" class="btn btn-secondary w-100"><i class="bi bi-arrow-left me-2"></i> CANCEL</a>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Employee - Boac</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* ================= GLOBAL ================= */
+        body { 
+            background-color: #e0f4eb; 
+            font-family: 'Times New Roman', Times, serif; 
+            padding-top: 50px;
+        }
+
+        /* ================= CARD ================= */
+        .card {
+            border-radius: 15px;
+            margin-top: 30px;
+            box-shadow: 0 6px 20px rgba(0,128,0,0.1);
+            transition: transform 0.3s ease;
+            animation: fadeSlideUp 0.6s ease forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeSlideUp {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ================= CARD HEADER ================= */
+        .card-header {
+            background: linear-gradient(90deg, #006400, #008000);
+            color: white !important;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        /* ================= FORM LABELS ================= */
+        .form-label {
+            font-weight: bold;
+            color: #145a32;
+            text-transform: uppercase;
+        }
+
+        /* ================= INPUTS & SELECT ================= */
+        input, select {
+            border-radius: 6px;
+            border: 1px solid #198754;
+            transition: 0.3s all ease;
+            text-transform: uppercase;
+        }
+
+        input:focus, select:focus {
+            border-color: #145a32;
+            box-shadow: 0 0 8px rgba(20, 90, 50, 0.3);
+            outline: none;
+        }
+
+        /* ================= BUTTONS ================= */
+        .btn-save {
+            background-color: #008000;
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.2s all ease;
+        }
+
+        .btn-save:hover {
+            background-color: #006400;
+            transform: scale(1.05);
+            color: white;
+        }
+
+        .btn-secondary {
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.2s all ease;
+        }
+
+        .btn-secondary:hover {
+            background-color: #145a32;
+            color: white;
+            transform: scale(1.03);
+        }
+
+        /* ================= ANIMATION FOR FORM ROWS ================= */
+        .card-body .row {
+            animation: fadeSlideUp 0.6s ease forwards;
+        }
+        .card-body .row:nth-child(1) { animation-delay: 0.05s; }
+        .card-body .row:nth-child(2) { animation-delay: 0.1s; }
+        .card-body .row:nth-child(3) { animation-delay: 0.15s; }
+        .card-body .row:nth-child(4) { animation-delay: 0.2s; }
+        .card-body .row:nth-child(5) { animation-delay: 0.25s; }
+        .card-body .row:nth-child(6) { animation-delay: 0.3s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 col-md-12">
+                <div class="card shadow">
+                    <div class="card-header">
+                        <h4 class="mb-0">Edit Information: {{ emp.first_name }} {{ emp.last_name }}</h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <form action="{{ url_for('edit_employee', id=emp.id) }}" method="POST">
+
+                            <input type="hidden" name="old_item" value="{{ emp.item_no_old }}">
+                            <input type="hidden" name="new_item" value="{{ emp.item_no_new }}">
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" style="color: #dc3545;">Employment Status (Active)</label>
+                                    <select name="is_active" class="form-select fw-bold" style="border: 2px solid #dc3545;">
+                                        <option value="1" {% if emp.is_active == 1 %}selected{% endif %}>1 - ACTIVE</option>
+                                        <option value="0" {% if emp.is_active == 0 %}selected{% endif %}>0 - INACTIVE</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-8">
+                                    <label class="form-label">Position Title</label>
+                                    <input type="text" name="pos" class="form-control" list="posOptions" value="{{ emp.position_title }}" placeholder="TYPE OR SELECT POSITION" required>
+                                    <datalist id="posOptions">
+                                        <option value="Administrative Aide VI">
+                                        <option value="Administrative Aide V">
+                                        <option value="Administrative Aide IV">
+                                        <option value="Administrative Aide III">
+                                        <option value="Administrative Aide II">
+                                        <option value="Administrative Aide I">
+                                        <option value="Administrative Assistant III">
+                                        <option value="Administrative Assistant II">
+                                        <option value="Administrative Assistant I">
+                                        <option value="Administrative Officer IV">
+                                        <option value="Administrative Officer III">
+                                        <option value="Administrative Officer II">
+                                        <option value="Administrative Officer I">
+                                        <option value="Agricultural Technologist">
+                                        <option value="Barangay Health Aide">
+                                        <option value="Community Affair Office I">
+                                        <option value="Construction & Maintenance General Foreman">
+                                        <option value="Dental Aide">
+                                        <option value="Dentist II">
+                                        <option value="Draftsman I">
+                                        <option value="Engineer III">
+                                        <option value="Information Technology Officer">
+                                        <option value="Librarian I">
+                                        <option value="Licensing Officer I">
+                                        <option value="Local Assessment Operation Officer II - I">
+                                        <option value="Local Disaster Risk Reduction & Management Officer I">
+                                        <option value="Local Legislative Staff Officer I">
+                                        <option value="Local Treasury Operations Officer I">
+                                        <option value="Market Inspector II">
+                                        <option value="Market Specialist I">
+                                        <option value="Market Supervisor II">
+                                        <option value="Meat Inspector III">
+                                        <option value="Medical Technologist II">
+                                        <option value="Meter Reader I">
+                                        <option value="Midwife III - II">
+                                        <option value="Municipal Accountant">
+                                        <option value="Municipal Administrator">
+                                        <option value="Municipal Agricultural Officer">
+                                        <option value="Municipal Assessor">
+                                        <option value="Municipal Budget Officer">
+                                        <option value="Municipal Civil Registrar">
+                                        <option value="Municipal Disaster Risk Reduction & Management Officer">
+                                        <option value="Municipal Government Department Head I (MSWDO)">
+                                        <option value="Municipal Health Officer">
+                                        <option value="Municipal Mayor">
+                                        <option value="Municipal Vice Mayor">
+                                        <option value="Nurse II">
+                                        <option value="Nutrition Officer II">
+                                        <option value="Radiologic Technologist II">
+                                        <option value="Registration Officer II">
+                                        <option value="Revenue Collection Clerk III - II">
+                                        <option value="Rural Health Physician">
+                                        <option value="Sanitation Inspector I">
+                                        <option value="SB Member">
+                                        <option value="Secretary to the Sangguniang Bayan">
+                                        <option value="Security Officer I">
+                                        <option value="Senior Administrative Assistant II">
+                                        <option value="Social Welfare Officer III">
+                                        <option value="Sport & Game Inspector II">
+                                        <option value="Taxmapper I">
+                                        <option value="Zoning Officer">
+                                    </datalist>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Salary Grade</label>
+                                    <input type="number" name="sg" class="form-control" value="{{ emp.salary_grade }}" required>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Annual Salary (Authorized)</label>
+                                    <input type="number" step="0.01" name="auth" class="form-control" value="{{ emp.annual_salary_authorized }}" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Annual Salary (Actual)</label>
+                                    <input type="number" step="0.01" name="act" class="form-control" value="{{ emp.annual_salary_actual }}" required>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-4">
+                                    <label class="form-label">Step Increment</label>
+                                    <input type="number" name="step" class="form-control" value="{{ emp.step_increment }}" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Level</label>
+                                    <input type="text" name="lvl" class="form-control" value="{{ emp.level }}" placeholder="e.g. 2nd Level" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Status</label>
+                                    <input type="text" name="status" class="form-control" value="{{ emp.status }}" placeholder="ENTER STATUS" required>
+                                </div>
+                            </div>
+
+                            <hr>
+
+                            <div class="row mb-3">
+                                <div class="col-md-3">
+                                    <label class="form-label">Last Name</label>
+                                    <input type="text" name="ln" class="form-control" value="{{ emp.last_name }}" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">First Name</label>
+                                    <input type="text" name="fn" class="form-control" value="{{ emp.first_name }}" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">Middle Name</label>
+                                    <input type="text" name="mn" class="form-control" value="{{ emp.middle_name }}">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">Gender</label>
+                                    <select name="gender" class="form-select" required>
+                                        <option value="" disabled {% if not emp.gender %}selected{% endif %}>SELECT GENDER</option>
+                                        <option value="Male" {% if emp.gender == 'Male' %}selected{% endif %}>MALE</option>
+                                        <option value="Female" {% if emp.gender == 'Female' %}selected{% endif %}>FEMALE</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row mb-4">
+                                <div class="col-md-4">
+                                    <label class="form-label">Date of Birth</label>
+                                    <input type="date" name="dob" class="form-control" value="{{ emp.date_of_birth }}" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Original Appointment</label>
+                                    <input type="date" name="doa" class="form-control" value="{{ emp.date_original_appointment }}" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Last Promotion</label>
+                                    <input type="date" name="dlp" class="form-control" value="{{ emp.date_last_promotion }}" required>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between">
+                                <a href="/employees" class="btn btn-secondary">Cancel</a>
+                                <button type="submit" class="btn btn-save px-5">Save Changes</button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

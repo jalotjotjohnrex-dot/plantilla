@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PERSONNEL INFO - BOAC</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js"></script>
+
+    <style>
+/* ================= GLOBAL STYLES ================= */
+html, body {
+    height: 100%;
+    font-family: 'Merriweather', serif !important;
+    margin: 0;
+    padding-top: 80px; 
+    background-color: #e0f4eb;
+}
+
+/* ================= HEADER ================= */
+.header-top-bar {
+    background-color: #008000;
+    height: 80px; 
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    z-index: 1050;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+}
+
+.header-logo { height: 60px; margin-right: 20px; }
+
+.header-text { 
+    color: white; 
+    font-size: 1.6rem; 
+    font-weight: 900; 
+    text-transform: uppercase; 
+    margin: 0; 
+}
+
+/* ================= CLOCK (RE-POSITIONED RIGHT) ================= */
+#real-time-clock {
+    padding-right: 15px;
+    border-right: 5px solid #00ff99;
+    text-align: right;
+    line-height: 1.4;
+    margin-right: -20px; 
+}
+
+#clock-date {
+    font-size: 1.5rem; 
+    font-weight: 900;   
+    color: #ffffff !important;
+}
+
+#clock-time {
+    font-size: 2rem; 
+    font-weight: 900;
+    color: #00ff99 !important;
+}
+
+/* ================= SIDEBAR ================= */
+html, body { height: 100%; font-family: 'Merriweather', serif !important; margin: 0; padding-top: 60px; background-color: #e0f4eb; }
+.header-top-bar { background-color: #008000; height: 80px; width: 100%; position: fixed; top: 0; left: 0; display: flex; align-items: center; padding: 0 30px; z-index: 1050; box-shadow: 0 3px 8px rgba(0,0,0,0.3); }
+.header-logo { height: 60px; margin-right: 20px; }
+.header-text { color: white; font-size: 1.6rem; font-weight: 900; text-transform: uppercase; margin: 0; }
+#real-time-clock { padding-right: 15px; border-right: 5px solid #00ff99; }
+#clock-date { font-size: 1rem; color: #fff; }
+#clock-time { font-size: 1.4rem; font-weight: 900; color: #00ff99; }
+.sidebar { width: 250px; height: calc(100vh - 80px); background: #034023; position: fixed; top: 80px; left: 0; padding-top: 20px; }
+.nav-link { color: #fff !important; padding: 15px 25px !important; font-size: 1.1rem !important; font-weight: 700 !important; display: flex; align-items: center; text-decoration: none; }
+.nav-link:hover, .nav-link.active { background: rgba(0, 128, 0, 0.15); color: #00ff99 !important; }
+
+/* ================= MAIN CONTENT ================= */
+.content {
+    margin-left: 250px;
+    padding: 0px 30px 30px 40px;
+    margin-top: -50px;
+}
+
+.content h2 { 
+    margin-top: 0px !important; 
+    padding-top: 0px; 
+    font-size: 3.0rem; 
+    font-weight: 800;
+}
+
+.content .badge {
+    font-size: 1.2rem;      
+    padding: 8px 12px;     
+    vertical-align: middle; 
+}
+
+.btn-primary { 
+    background-color: #008000 !important; 
+    border-color: #006400 !important; 
+    color: #ffffff !important;
+}
+
+.btn-warning { 
+    background-color: #198754 !important; 
+    border-color: #147148 !important; 
+    color: #ffffff !important; 
+    font-weight: bold;
+}
+
+.btn-primary:hover, .btn-warning:hover {
+    background-color: #006400 !important;
+    opacity: 0.9;
+}
+
+/* ================= TABLE GREEN THEME ================= */
+.table thead tr th {
+    background-color: #145a32 !important;
+    color: #ffffff !important;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+    border: 1px solid #1e8449;
+}
+
+.table tbody tr td {
+    background-color: #e9f7ef;
+    color: #145a32;
+    vertical-align: middle;
+    text-transform: uppercase;
+    border: 1px solid #c1e1c1;
+}
+
+.inactive-row td {
+    background-color: #f8d7da !important;
+    color: #842029 !important;
+}
+
+/* BIRTHDAY HIGHLIGHT - YELLOW */
+.birthday-row td {
+    background-color: #ffff00 !important; 
+    color: #000 !important;
+    font-weight: 900 !important;
+    border: 2px solid #ffd700 !important;
+}
+
+.milestone-row { 
+    background-color: #ffeb3b !important; 
+    color: #000 !important; 
+    font-weight: 900 !important; 
+    border: 2px solid #ffd700 !important; 
+}
+
+/* ================= UPDATED MODAL MATCHING THEME ================= */
+.modal-header-custom {
+    background-color: #008000 !important;
+    color: #ffffff !important;
+    border-bottom: 4px solid #ffd700; 
+}
+.modal-title { font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
+.milestone-item { font-size: 1.1rem; border-bottom: 1px solid #eee; padding: 10px 0; }
+
+.sticky-top-section {
+    position: sticky;
+    top: 80px; 
+    background-color: #e0f4eb; 
+    z-index: 1020;
+    padding-top: 20px;
+    padding-bottom: 10px;
+    margin-bottom: 0;
+}
+    </style>
+</head>
+<body>
+
+    <div class="header-top-bar d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center">
+            <img src="{{ url_for('static', filename='logo.png') }}" class="header-logo">
+            <h1 class="header-text">Municipal Government of Boac</h1>
+        </div>
+        <div id="real-time-clock">
+            <div id="clock-date"></div>
+            <div id="clock-time"></div>
+        </div>
+    </div>
+
+<div class="sidebar d-flex flex-column">
+    <nav class="nav flex-column flex-grow-1">
+        <a class="nav-link" href="/dashboard"><i class="bi bi-grid-fill me-2"></i> DASHBOARD</a>
+        <a class="nav-link" href="/employees"><i class="bi bi-people-fill me-2"></i> EMPLOYEES</a>
+        <a class="nav-link" href="/manage"><i class="bi bi-pencil-square me-2"></i> ADD / DELETE</a>        <a class="nav-link" href="/job-orders"><i class="bi bi-file-text-fill me-2"></i> JOB-ORDERS</a>        <a class="nav-link position-relative" href="/notifications">
+            <i class="bi bi-bell-fill me-2"></i> NOTIFICATIONS
+            {% if unread_count %}
+            <span class="badge rounded-pill bg-danger ms-2">{{ unread_count }}</span>
+            {% endif %}
+        </a>
+    </nav>
+    <a class="nav-link text-danger border-top" href="/logout"><i class="bi bi-door-open-fill me-2"></i> LOGOUT</a>
+</div>
+
+    <div class="content">
+        <div class="sticky-top-section">
+            <div class="d-flex justify-content-between align-items-center mb-0">
+                <div>
+                    <h2 class="fw-bold d-inline" style="text-transform: uppercase;">PLANTILLA 2026</h2>
+                    <span class="badge bg-dark ms-2 text-uppercase">{{ count }} RECORDS FOUND</span>
+                </div>
+                <form id="searchForm" class="d-flex" action="/employees" method="GET">
+                    <div class="input-group">
+                        <input id="searchInput" class="form-control" type="search" name="search" value="{{ search_val if search_val }}" placeholder="SEARCH NAME, SG, AGE, GENDER, STEP X, LEVEL X..." style="text-transform: uppercase; width: 400px;" autofocus>
+                        <button class="btn btn-primary" type="submit">SEARCH</button>
+                        {% if search_val %}<a href="/employees" class="btn btn-outline-danger">CLEAR</a>{% endif %}
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mt-3">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover m-0">
+                    <thead>
+                        <tr>
+                            <th>OLD ITEM</th>
+                            <th>NEW ITEM</th>
+                            <th>POSITION</th>
+                            <th>SG</th>
+                            <th>AUTH SALARY</th>
+                            <th>ACTUAL SALARY</th>
+                            <th>STEP</th>
+                            <th>LEVEL</th>
+                            <th>FULL NAME</th>
+                            <th>AGE</th>
+                            <th>GENDER</th> 
+                            <th>BIRTHDATE</th>
+                            <th>ORIG. APPT.</th>
+                            <th>LAST PROMOTION</th>
+                            <th style="background-color: #1e8449 !important; color: #ffd700 !important;">LOYALTY STATUS</th>
+                            <th>STATUS</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for emp in employees %}
+                        <tr class="{% if emp.is_active == 0 %}inactive-row{% elif emp.is_birthday_today %}birthday-row{% endif %}">
+                            <td class="text-center">{{ emp.item_no_old }}</td>
+                            <td class="text-center fw-bold">{{ emp.display_index }}</td>
+                            <td>{{ emp.position_title }}</td>
+                            <td class="text-center">{{ emp.salary_grade }}</td>
+                            <td>₱{{ "{:,.2f}".format(emp.annual_salary_authorized) }}</td>
+                            <td style="background-color: #f0fff4;">₱{{ "{:,.2f}".format(emp.annual_salary_actual) }}</td>
+                            <td class="text-center">{{ emp.step_increment }}</td>
+                            <td class="text-center">{{ emp.level }}</td>
+                            <td>{{ emp.last_name }}, {{ emp.first_name }} {{ emp.middle_name }}</td>
+                            <td class="text-center fw-bold" style="color: #212529;">{{ emp.age }}</td>
+                            <td class="text-center">{{ emp.gender }}</td> 
+                            <td class="text-center">{% if emp.is_birthday_today %}🎂{% endif %} {{ emp.date_of_birth }}</td>
+                            <td class="text-center">{{ emp.date_original_appointment }}</td>
+                            <td class="text-center">{{ emp.date_last_promotion }}</td>
+                            
+                            <td class="text-center {% if emp.is_milestone %}milestone-row{% endif %}"
+                                {% if emp.is_active == 0 %} style="background-color: #dc3545 !important; color: white !important;" {% endif %}>
+                                {{ emp.loyalty_years }} YEARS
+                            </td>
+                            <td class="text-center">
+                                {% if emp.is_active == 0 %}
+                                    <span class="badge bg-danger text-uppercase">INACTIVE</span>
+                                {% else %}
+                                    <span class="badge bg-success text-uppercase">{{ emp.status }}</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-center">
+                                <a href="{{ url_for('edit_employee', id=emp.id) }}" class="btn btn-sm btn-warning">EDIT</a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="17
+                        <tr><td colspan="16" class="text-center py-4 text-muted">NO RECORDS FOUND</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    {% if milestone_alerts or birthday_alerts %}
+    <div class="modal fade" id="milestoneModal" tabindex="-1" aria-labelledby="milestoneModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header modal-header-custom">
+            <h5 class="modal-title" id="milestoneModalLabel">DAILY NOTIFICATIONS</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            {% if birthday_alerts %}
+            <p class="text-muted fw-bold">🎂 BIRTHDAYS TODAY:</p>
+            <ul class="list-unstyled">
+                {% for alert in birthday_alerts %}
+                <li class="milestone-item">
+                    🎉 <span class="fw-bold text-uppercase" style="color: #145a32;">{{ alert.full_name }}</span>: 
+                    IS CELEBRATING THEIR BIRTHDAY TODAY!
+                </li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+            {% if milestone_alerts %}
+            <p class="text-muted fw-bold mt-3">🎖️ SERVICE MILESTONES:</p>
+            <ul class="list-unstyled">
+                {% for alert in milestone_alerts %}
+                <li class="milestone-item">
+                    🎖️ <span class="fw-bold text-uppercase" style="color: #145a32;">{{ alert.full_name }}</span>: 
+                    REACHED <span class="badge bg-success">{{ alert.years }} YEARS</span> OF SERVICE
+                </li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-dark fw-bold text-uppercase" data-bs-dismiss="modal">Acknowledge</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dateString = now.toLocaleDateString('en-US', dateOptions);
+            const timeString = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+            document.getElementById('clock-date').textContent = dateString;
+            document.getElementById('clock-time').textContent = timeString;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Logic for modal popup (controlled by alerts_shown session in app.py)
+            var milestoneModal = document.getElementById('milestoneModal');
+            if (milestoneModal) {
+                var modal = new bootstrap.Modal(milestoneModal);
+                modal.show();
+            }
+
+            const searchInput = document.getElementById('searchInput');
+            const searchForm = document.getElementById('searchForm');
+            let timeout = null;
+
+            searchInput.addEventListener('input', function(e) {
+                clearTimeout(timeout);
+                
+                // If the user just typed a space, don't trigger the search yet
+                // This prevents the "backspace" feeling caused by page reloads trimming spaces
+                if (searchInput.value.endsWith(' ')) {
+                    return;
+                }
+
+                timeout = setTimeout(() => {
+                    searchForm.submit();
+                }, 500);
+            });
+
+            // Re-focus logic and cursor placement
+            const val = searchInput.value;
+            searchInput.focus();
+            // Set the selection range to the end of the text to prevent the cursor
+            // from jumping to the front when the page reloads
+            searchInput.setSelectionRange(val.length, val.length);
+        });
+    </script>
+</body>
+</html>

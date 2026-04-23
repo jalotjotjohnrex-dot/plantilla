@@ -1,0 +1,115 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="sticky-top-section">
+    <div class="mb-4 d-flex align-items-center justify-content-between" style="margin-top: -50px;">
+        <div style="padding-left: 40px;">
+            <h1 class="display-6 fw-bold text-uppercase m-0" style="color: #034023; font-size: 3.0rem; font-weight: 800;">Notifications & Audit Logs</h1>
+            <p class="text-muted m-0">Tracking changes for Plantilla 2026 Records</p>
+        </div>
+        <div class="text-end">
+            <span class="badge bg-success p-3 shadow-sm" style="font-size: 1.2rem;">
+                <i class="bi bi-cpu-fill me-2"></i> System Live: {{ current_time }}
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 px-4">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm rounded-3 overflow-hidden">
+            <div class="card-header bg-dark text-white py-3">
+                <h5 class="mb-0 fs-6 fw-bold"><i class="bi bi-clock-history me-2"></i> RECENT RECORD CHANGES</h5>
+            </div>
+            <div class="card-body bg-light p-4" style="max-height: 700px; overflow-y: auto;">
+                {% for log in activity %}
+                <div class="bg-white p-3 rounded-3 mb-3 border-start border-4 border-{{ log.status }} shadow-sm">
+                    <div class="d-flex justify-content-between">
+                        <h6 class="fw-bold mb-1 text-dark">{{ log.target }}</h6>
+                        <small class="text-muted">{{ log.time }}</small>
+                    </div>
+                    <p class="small mb-2 text-secondary">{{ log.details }}</p>
+                    <div class="d-flex align-items-center">
+                        <span class="badge bg-light text-dark border me-2">{{ log.action }}</span>
+                        <small class="text-muted">By: {{ log.user }}</small>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm rounded-3 overflow-hidden">
+            <div class="card-header py-3" style="background-color: #008000; color: white;">
+                <h5 class="mb-0 fs-6 fw-bold"><i class="bi bi-stars me-2"></i> LOYALTY & MILESTONES</h5>
+            </div>
+            <div class="card-body p-4" style="background-color: #f8fffb; max-height: 700px; overflow-y: auto;">
+                {% for m in milestones %}
+                <div class="d-flex align-items-center mb-4 p-2 rounded-3 milestone-row shadow-xs bg-white border border-light" 
+                     style="--milestone-color: {{ m.color }};">
+                    
+                    <div class="flex-shrink-0 rounded-circle d-flex align-items-center justify-content-center shadow-sm milestone-icon-box">
+                        <i class="bi {{ m.icon }} fs-4 milestone-icon"></i>
+                    </div>
+                    
+                    <div class="ms-3">
+                        <h6 class="mb-0 fw-bold">{{ m.name }}</h6>
+                        <div class="text-success small fw-bold">{{ m.milestone }}</div>
+                        <div class="text-muted" style="font-size: 0.75rem;">{{ m.subtext }}</div>
+                    </div>
+                </div>
+                {% endfor %}
+                
+                <hr>
+                <div class="bg-white p-3 rounded border text-center shadow-sm">
+                    <p class="small text-muted mb-0" style="font-style: italic;">
+                        Milestones are automatically calculated based on the <strong>ORIG. APPT.</strong> column.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* STICKY CONFIGURATION MATCHED TO EMPLOYEES */
+    .sticky-top-section {
+        position: sticky;
+        top: 90px; 
+        background-color: #e0f4eb; 
+        z-index: 1020;
+        padding-bottom: 10px;
+        margin-bottom: 0;
+    }
+
+    /* Existing Milestone Styles */
+    .milestone-icon-box {
+        width: 55px; 
+        height: 55px; 
+        background-color: white; 
+        border: 2px solid var(--milestone-color);
+    }
+    .milestone-icon {
+        color: var(--milestone-color);
+    }
+    .milestone-row {
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+    .milestone-row:hover {
+        transform: translateX(10px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1) !important;
+        border-color: #198754 !important;
+    }
+
+    /* Optional: Custom scrollbar for better design consistency */
+    .card-body::-webkit-scrollbar {
+        width: 6px;
+    }
+    .card-body::-webkit-scrollbar-thumb {
+        background-color: rgba(0,0,0,0.1);
+        border-radius: 10px;
+    }
+</style>
+
+{% endblock %}
